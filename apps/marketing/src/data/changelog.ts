@@ -15,6 +15,15 @@ export interface ChangelogVersion {
 
 export const CHANGELOG: ChangelogVersion[] = [
   {
+    version: '1.13',
+    date: '2 dic 2026',
+    title: 'Frases del inicio del campus editables',
+    items: [
+      { type: 'nuevo', text: 'Nueva sección "Inicio del campus" en el menú: ahí se cambia la línea que aparece debajo del saludo ("¿Con qué llegás hoy?") y las frases del día, por separado para alumnos, coaches y administradores.' },
+      { type: 'nuevo', text: 'Cada grupo puede apagar la frase del día o dejar la línea del saludo vacía para que no aparezca nada.' },
+    ],
+  },
+  {
     version: '1.12',
     date: '29 oct 2026',
     title: 'Subida de archivos más confiable',

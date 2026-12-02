@@ -83,6 +83,33 @@ export type Database = {
           },
         ]
       }
+      campus_home_messages: {
+        Row: {
+          audience: string
+          quotes: string[]
+          show_quote: boolean
+          subtitle: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          audience: string
+          quotes?: string[]
+          show_quote?: boolean
+          subtitle?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          audience?: string
+          quotes?: string[]
+          show_quote?: boolean
+          subtitle?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       coach_assignments: {
         Row: {
           coach_profile_id: string

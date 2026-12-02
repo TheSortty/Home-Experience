@@ -11,6 +11,9 @@ import { getStudentProgress, getLmsCourseProgress, type LmsCourseProgress } from
 import { normalizeImageUrl } from '@home/services/imageUrl';
 import { resolveCourseAccess, resolveCampusRole } from '@home/services/courseAccess';
 import QuoteOfTheDay from '../_components/QuoteOfTheDay';
+import {
+  audienceForRole, defaultCampusHomeMessages, pickDailyQuote, type CampusHomeMessages,
+} from '@home/services/campusHome';
 
 const MONTHS_ES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 
@@ -63,6 +66,22 @@ export default async function CampusDashboardPage() {
   }
 
   const isOrganizer = isAdminRole(role ?? '');
+
+  // Subtítulo y frase del día según el grupo (alumnos / coaches /
+  // administradores). Se editan en admin → Inicio del campus. Si la consulta
+  // falla, quedan los textos de siempre.
+  const audience = audienceForRole(role);
+  let homeMessages: CampusHomeMessages = defaultCampusHomeMessages(audience);
+  try {
+    const { data } = await supabase
+      .from('campus_home_messages')
+      .select('audience, subtitle, show_quote, quotes')
+      .eq('audience', audience)
+      .maybeSingle();
+    if (data) homeMessages = data as CampusHomeMessages;
+  } catch { /* safe default: textos de siempre */ }
+  const subtitle = homeMessages.subtitle?.trim() ?? '';
+  const quote = pickDailyQuote(homeMessages);
 
   let firstName = 'Alumno';
   let enrollments: any[] = [];
@@ -274,8 +293,8 @@ export default async function CampusDashboardPage() {
       {/* GREETING */}
       <section className="bg-cream rounded-2xl border border-cream-deep p-6 md:p-8">
         <h1 className="font-serif text-4xl md:text-5xl font-medium tracking-tight text-ink">{getGreeting()}, {firstName}.</h1>
-        <p className="text-slate-600 mt-2 font-medium italic font-serif">¿Con qué llegás hoy?</p>
-        <QuoteOfTheDay />
+        {subtitle && <p className="text-slate-600 mt-2 font-medium italic font-serif">{subtitle}</p>}
+        {quote && <QuoteOfTheDay text={quote} />}
       </section>
 
       {/* STATS */}

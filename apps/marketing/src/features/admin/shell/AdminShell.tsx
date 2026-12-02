@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { IoMenuOutline, IoCloseOutline, IoChevronDownOutline, IoChevronBackOutline, IoNotificationsOutline, IoSparklesOutline } from 'react-icons/io5';
+import { IoMenuOutline, IoCloseOutline, IoChevronDownOutline, IoChevronBackOutline, IoNotificationsOutline, IoSparklesOutline, IoChatbubbleEllipsesOutline } from 'react-icons/io5';
 import LogoutIcon from '../../../ui/icons/LogoutIcon';
 import UsersIcon from '../../../ui/icons/UsersIcon';
 import CalendarIcon from '../../../ui/icons/CalendarIcon';
@@ -36,6 +36,7 @@ const ADMIN_NAV: NavItem[] = [
   { href: '/admin/personas', label: 'Personas', icon: UsersIcon },
   { href: '/admin/programas', label: 'Programas', icon: ProgramsIcon },
   { href: '/admin/calendario', label: 'Calendario', icon: CalendarIcon },
+  { href: '/admin/campus', label: 'Inicio del campus', icon: IoChatbubbleEllipsesOutline },
 ];
 
 const SYSADMIN_NAV: NavItem[] = [
@@ -50,6 +51,7 @@ const SECTION_TITLES: Record<string, string> = {
   '/admin/personas': 'Personas',
   '/admin/programas': 'Programas',
   '/admin/calendario': 'Calendario',
+  '/admin/campus': 'Inicio del campus',
   '/admin/formularios': 'Formulario y Encuestas',
   '/admin/configuracion': 'Configuración Web',
   '/admin/auditoria': 'Auditoría',
